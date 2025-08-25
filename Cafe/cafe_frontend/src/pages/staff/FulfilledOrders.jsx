@@ -1,0 +1,85 @@
+import React, { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+
+const FulfilledOrders = () => {
+  const [orders, setOrders] = useState([]);
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    // Dummy order data
+    setOrders([
+      {
+        id: 1,
+        userId: 101,
+        totalAmount: 1599.99,
+        status: "PENDING",
+      },
+      {
+        id: 2,
+        userId: 102,
+        totalAmount: 2499.5,
+        status: "FULFILLED",
+      },
+      {
+        id: 3,
+        userId: 103,
+        totalAmount: 900.0,
+        status: "CANCELLED",
+      },
+    ]);
+  }, []);
+
+  const handleViewOrder = (order) => {
+    navigate(`/admin/view-order/${order.id}`, { state: order });
+  };
+
+  return (
+    <div className="container mt-5">
+      <h2
+        className="text-center mb-4"
+        style={{
+          background: "linear-gradient(to right, #ff0f7b, #f89b29)",
+          WebkitBackgroundClip: "text",
+          WebkitTextFillColor: "transparent",
+          fontWeight: "bold",
+        }}
+      >
+        Fullfilled Orders
+      </h2>
+      {orders.length > 0 ? (
+        <div className="table-responsive">
+          <table className="table table-bordered table-hover align-middle text-center">
+            <thead
+              //  className="table-light"
+              style={{
+                background: "linear-gradient(to right, #ff0f7b, #f89b29)",
+                color: "white"
+              }}
+            >
+              <tr>
+                <th>Sr. No</th>
+                <th>Order ID</th>
+                <th>User ID</th>
+                <th>Total Amount (₹)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {orders.filter((order)=>order.status==="FULFILLED").map((order, index) => (
+                <tr key={order.id}>
+                  <td>{index + 1}</td>
+                  <td>#{order.id}</td>
+                  <td>{order.userId}</td>
+                  <td>₹{order.totalAmount.toFixed(2)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : (
+        <p className="text-center text-muted">No orders found.</p>
+      )}
+    </div>
+  );
+};
+
+export default FulfilledOrders;
